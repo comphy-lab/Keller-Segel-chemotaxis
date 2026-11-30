@@ -59,20 +59,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -82,13 +82,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -96,7 +96,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -105,36 +105,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -147,7 +147,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -156,12 +156,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -172,7 +172,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>simulationCases/brusselator.c | Keller-Segel chemotaxis</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -182,19 +182,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -258,7 +258,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -266,21 +266,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -307,11 +307,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -332,7 +332,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -340,6 +340,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -423,152 +424,173 @@ window.baseDomain = "https://comphy-lab.org/Keller-Segel-chemotaxis";
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">simulationCases/brusselator.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Keller-Segel-chemotaxis/raw/main/simulationCases/brusselator.c" class="raw-file-button" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
+                
+                <h1 id="coupled-reaction-diffusion-equations-brusselator-model">Coupled
+Reaction-Diffusion Equations: Brusselator Model</h1>
+<p>The <a href="http://en.wikipedia.org/wiki/Brusselator" rel="noopener noreferrer">Brusselator</a> is a
+theoretical model for a type of autocatalytic reaction. The Brusselator
+model was proposed by Ilya Prigogine and his collaborators at the Free
+University of Brussels.</p>
+<h2 id="physical-setup">Physical Setup</h2>
+<p>Two chemical compounds with concentrations <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> interact according to the coupled
+reaction–diffusion equations: <span class="math display">\[
+\partial_t C_1 = \nabla^2 C_1 + k(ka - (kb + 1)C_1 + C_1^2 C_2)
+\]</span> <span class="math display">\[
+\partial_t C_2 = D \nabla^2 C_2  + k(kb C_1 - C_1^2 C_2)
+\]</span></p>
+<p>We use the same parameters as <a href="/src/references.bib#pena2001" rel="noopener noreferrer">Pena and Perez-Garcia, 2001</a>.</p>
+<h2 id="implementation">Implementation</h2>
+<p>We use a Cartesian (multi)grid, the generic time loop, and the
+time-implicit diffusion solver from Basilisk.</p>
+<h2 id="author">Author</h2>
+<p>Vatsal Sanjay<br>
+Email: vatsalsy@comphy-lab.org<br>
+CoMPhy Lab<br>
+Last updated: Jan 30, 2026</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/grid/multigrid.h" title="Link to Basilisk source for grid/multigrid.h" rel="noopener noreferrer"><span class="im">"grid/multigrid.h"</span></a></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/run.h" title="Link to Basilisk source for run.h" rel="noopener noreferrer"><span class="im">"run.h"</span></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/diffusion.h" title="Link to Basilisk source for diffusion.h" rel="noopener noreferrer"><span class="im">"diffusion.h"</span></a><span class="pp"></span></span></code></pre></div></div>
+<h2 id="variables">Variables</h2>
+<p>We define scalar fields for the chemical concentrations
+<code>C1</code> and <code>C2</code>.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>scalar C1<span class="op">[],</span> C2<span class="op">[];</span></span></code></pre></div></div>
+<h2 id="parameters">Parameters</h2>
+<p>Model parameters from <a href="/src/references.bib#pena2001" rel="noopener noreferrer">Pena and
+Perez-Garcia, 2001</a>:</p>
+<ul>
+<li><code>k</code>: Reaction rate constant (default: 1.0)</li>
+<li><code>ka</code>: Parameter controlling <span class="math inline">\(C_1\)</span> production (default: 4.5)</li>
+<li><code>D</code>: Diffusion coefficient ratio for <span class="math inline">\(C_2\)</span> (default: 8.0)</li>
+<li><code>mu</code>: Control parameter for bifurcation analysis</li>
+<li><code>kb</code>: Derived parameter based on <code>mu</code></li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">double</span> k <span class="op">=</span> <span class="fl">1.</span><span class="op">,</span> ka <span class="op">=</span> <span class="fl">4.5</span><span class="op">,</span> D <span class="op">=</span> <span class="fl">8.</span><span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">double</span> mu<span class="op">,</span> kb<span class="op">;</span></span></code></pre></div></div>
+<p>The generic time loop requires a timestep <code>dt</code>. We store
+the statistics of the diffusion solvers in <code>mgd1</code> and
+<code>mgd2</code> for monitoring convergence.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">double</span> dt<span class="op">;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>mgstats mgd1<span class="op">,</span> mgd2<span class="op">;</span></span></code></pre></div></div>
+<h3 id="main">main()</h3>
+<p>Main simulation driver. Initializes the grid and solver parameters,
+then runs simulations for multiple control parameter values.</p>
+<p>We configure: - Grid resolution: 128 × 128 - Domain size: 64 × 64 -
+Diffusion solver tolerance: 1e-4</p>
+<p>Here <span class="math inline">\(\mu\)</span> is the control
+parameter. For <span class="math inline">\(\mu &gt; 0\)</span> the
+system is supercritical (Hopf bifurcation). We test several values of
+<span class="math inline">\(\mu\)</span> to observe different pattern
+formation regimes.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">int</span> main<span class="op">()</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  init_grid <span class="op">(</span><span class="dv">128</span><span class="op">);</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  size <span class="op">(</span><span class="dv">64</span><span class="op">);</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  TOLERANCE <span class="op">=</span> <span class="fl">1e-4</span><span class="op">;</span></span></code></pre></div></div>
+<p>Run three cases covering different bifurcation regimes: - <span class="math inline">\(\mu = 0.04\)</span>: Weak instability - <span class="math inline">\(\mu = 0.1\)</span>: Stripe patterns - <span class="math inline">\(\mu = 0.98\)</span>: Hexagonal patterns</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  mu <span class="op">=</span> <span class="fl">0.04</span><span class="op">;</span> run<span class="op">();</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  mu <span class="op">=</span> <span class="fl">0.1</span><span class="op">;</span>  run<span class="op">();</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  mu <span class="op">=</span> <span class="fl">0.98</span><span class="op">;</span> run<span class="op">();</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="initial-conditions">Initial Conditions</h2>
+<h3 id="event-init">event init()</h3>
+<p>Initialize concentration fields near the unstable stationary
+solution.</p>
+<p>The marginal stability is obtained for <code>kb = kbcrit</code>. We
+calculate: - <span class="math inline">\(\nu = \sqrt{1/D}\)</span>:
+characteristic wavenumber - <span class="math inline">\(k_b^{crit} = (1
++ ka \cdot \nu)^2\)</span>: critical bifurcation parameter - <span class="math inline">\(kb = k_b^{crit}(1 + \mu)\)</span>: actual
+parameter based on control value <span class="math inline">\(\mu\)</span></p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event init <span class="op">(</span>i <span class="op">=</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">double</span> nu <span class="op">=</span> sqrt<span class="op">(</span><span class="fl">1.</span><span class="op">/</span>D<span class="op">);</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">double</span> kbcrit <span class="op">=</span> sq<span class="op">(</span><span class="fl">1.</span> <span class="op">+</span> ka<span class="op">*</span>nu<span class="op">);</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  kb <span class="op">=</span> kbcrit<span class="op">*(</span><span class="fl">1.</span> <span class="op">+</span> mu<span class="op">);</span></span></code></pre></div></div>
+<p>The (unstable) stationary solution is <span class="math inline">\(C_1
+= ka\)</span> and <span class="math inline">\(C_2 = kb/ka\)</span>. We
+perturb it with random noise in <span class="math inline">\([-0.01,
+0.01]\)</span> to trigger pattern formation.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  foreach<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    C1<span class="op">[]</span> <span class="op">=</span> ka <span class="op">;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    C2<span class="op">[]</span> <span class="op">=</span> kb<span class="op">/</span>ka <span class="op">+</span> <span class="fl">0.01</span><span class="op">*</span>noise<span class="op">();</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="outputs">Outputs</h2>
+<h3 id="event-movie">event movie()</h3>
+<p>Generate animation frames showing the evolution of <span class="math inline">\(C_1\)</span> concentration.</p>
+<p>We output PPM images every 10 iterations for video generation. The
+<code>spread</code> parameter sets the color scale to <span class="math inline">\(\pm\)</span> twice the standard deviation,
+highlighting pattern structures. Progress information (iteration, time,
+timestep, and solver iterations) is printed to stderr for
+monitoring.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event movie <span class="op">(</span>i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">+=</span> <span class="dv">10</span><span class="op">)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">{</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  output_ppm <span class="op">(</span>C1<span class="op">,</span> linear <span class="op">=</span> <span class="kw">true</span><span class="op">,</span> spread <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> file <span class="op">=</span> <span class="st">"f.mp4"</span><span class="op">,</span> n <span class="op">=</span> <span class="dv">200</span><span class="op">);</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  fprintf <span class="op">(</span>stderr<span class="op">,</span> <span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%d</span><span class="st"> </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> i<span class="op">,</span> t<span class="op">,</span> dt<span class="op">,</span> mgd1<span class="op">.</span>i<span class="op">,</span> mgd2<span class="op">.</span>i<span class="op">);</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h3 id="event-final">event final()</h3>
+<p>Save final steady-state pattern as a PNG image.</p>
+<p>The image filename encodes the <span class="math inline">\(\mu\)</span> value for easy identification of
+different bifurcation regimes.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event final <span class="op">(</span>t <span class="op">=</span> <span class="dv">3000</span><span class="op">)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">{</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">char</span> name<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  sprintf <span class="op">(</span>name<span class="op">,</span> <span class="st">"mu-</span><span class="sc">%g</span><span class="st">.png"</span><span class="op">,</span> mu<span class="op">);</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  output_ppm <span class="op">(</span>C1<span class="op">,</span> file <span class="op">=</span> name<span class="op">,</span> n <span class="op">=</span> <span class="dv">200</span><span class="op">,</span> linear <span class="op">=</span> <span class="kw">true</span><span class="op">,</span> spread <span class="op">=</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="time-integration">Time Integration</h2>
+<h3 id="event-integration">event integration()</h3>
+<p>Advance the system by one timestep using operator splitting.</p>
+<p>We separate each reaction-diffusion equation into: <span class="math display">\[
+\partial_t C = D \nabla^2 C + r + \beta C
+\]</span> where <code>r</code> and <code>beta</code> are the source term
+and linear coefficient respectively.</p>
+<h4 id="algorithm">Algorithm</h4>
+<ol type="1">
+<li>Set adaptive timestep (max 1.0 for stability of reactive terms)</li>
+<li>Solve <span class="math inline">\(C_1\)</span> with implicit
+diffusion: <span class="math display">\[
+\partial_t C_1 = \nabla^2 C_1 + k k_a + k (C_1 C_2 - k_b - 1) C_1
+\]</span></li>
+<li>Solve <span class="math inline">\(C_2\)</span> with implicit
+diffusion (diffusion coefficient <span class="math inline">\(D\)</span>): <span class="math display">\[
+\partial_t C_2 = D \nabla^2 C_2  + k k_b C_1 - k C_1^2 C_2
+\]</span></li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event integration <span class="op">(</span>i<span class="op">++)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">{</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  dt <span class="op">=</span> dtnext <span class="op">(</span><span class="fl">1.</span><span class="op">);</span></span></code></pre></div></div>
+<p>Solve for <span class="math inline">\(C_1\)</span> with source term
+<span class="math inline">\(r = k \cdot ka\)</span> and coefficient
+<span class="math inline">\(\beta = k(C_1 C_2 - k_b - 1)\)</span>.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  scalar r<span class="op">[],</span> beta<span class="op">[];</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  foreach<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    r<span class="op">[]</span> <span class="op">=</span> k<span class="op">*</span>ka<span class="op">;</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    beta<span class="op">[]</span> <span class="op">=</span> k<span class="op">*(</span>C1<span class="op">[]*</span>C2<span class="op">[]</span> <span class="op">-</span> kb <span class="op">-</span> <span class="fl">1.</span><span class="op">);</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  mgd1 <span class="op">=</span> diffusion <span class="op">(</span>C1<span class="op">,</span> dt<span class="op">,</span> r <span class="op">=</span> r<span class="op">,</span> beta <span class="op">=</span> beta<span class="op">);</span></span></code></pre></div></div>
+<p>Solve for <span class="math inline">\(C_2\)</span> with anisotropic
+diffusion coefficient <span class="math inline">\(D\)</span> and
+source/sink terms depending on current <span class="math inline">\(C_1\)</span> field.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  foreach<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    r<span class="op">[]</span> <span class="op">=</span> k<span class="op">*</span>kb<span class="op">*</span>C1<span class="op">[];</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    beta<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span> k<span class="op">*</span>sq<span class="op">(</span>C1<span class="op">[]);</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="op">}</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  <span class="dt">const</span> face vector c<span class="op">[]</span> <span class="op">=</span> <span class="op">{</span>D<span class="op">,</span> D<span class="op">};</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>  mgd2 <span class="op">=</span> diffusion <span class="op">(</span>C2<span class="op">,</span> dt<span class="op">,</span> c<span class="op">,</span> r<span class="op">,</span> beta<span class="op">);</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
 
-                <h1 id="coupled-reactiondiffusion-equations">Coupled
-                reaction–diffusion equations</h1>
-                <p>The <a
-                href="http://en.wikipedia.org/wiki/Brusselator">Brusselator</a>
-                is a theoretical model for a type of autocatalytic
-                reaction. The Brusselator model was proposed by Ilya
-                Prigogine and his collaborators at the Free University
-                of Brussels.</p>
-                <p>Two chemical compounds with concentrations <span
-                class="math inline">\(C_1\)</span> and <span
-                class="math inline">\(C_2\)</span> interact according to
-                the coupled reaction–diffusion equations: <span
-                class="math display">\[
-                \partial_t C_1 = \nabla^2 C_1 + k(ka - (kb + 1)C_1 +
-                C_1^2 C_2)
-                \]</span> <span class="math display">\[
-                \partial_t C_2 = D \nabla^2 C_2  + k(kb C_1 - C_1^2 C_2)
-                \]</span></p>
-                <p>We will use a Cartesian (multi)grid, the generic time
-                loop and the time-implicit diffusion solver.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/grid/multigrid.h" title="Link to Basilisk source for grid/multigrid.h"><span class="im">"grid/multigrid.h"</span></a></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/run.h" title="Link to Basilisk source for run.h"><span class="im">"run.h"</span></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/diffusion.h" title="Link to Basilisk source for diffusion.h"><span class="im">"diffusion.h"</span></a><span class="pp"></span></span></code></pre></div></div>
-                <p>We need scalar fields for the concentrations.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>scalar C1<span class="op">[],</span> C2<span class="op">[];</span></span></code></pre></div></div>
-                <p>We use the same parameters as <a
-                href="/src/references.bib#pena2001">Pena and
-                Perez-Garcia, 2001</a></p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> k <span class="op">=</span> <span class="fl">1.</span><span class="op">,</span> ka <span class="op">=</span> <span class="fl">4.5</span><span class="op">,</span> D <span class="op">=</span> <span class="fl">8.</span><span class="op">;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> mu<span class="op">,</span> kb<span class="op">;</span></span></code></pre></div></div>
-                <p>The generic time loop needs a timestep. We will store
-                the statistics on the diffusion solvers in
-                <code>mgd1</code> and <code>mgd2</code>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> dt<span class="op">;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>mgstats mgd1<span class="op">,</span> mgd2<span class="op">;</span></span></code></pre></div></div>
-                <h2 id="parameters">Parameters</h2>
-                <p>We change the size of the domain <code>L0</code> and
-                set the tolerance of the implicit diffusion solver.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  init_grid <span class="op">(</span><span class="dv">128</span><span class="op">);</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  size <span class="op">(</span><span class="dv">64</span><span class="op">);</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  TOLERANCE <span class="op">=</span> <span class="fl">1e-4</span><span class="op">;</span></span></code></pre></div></div>
-                <p>Here <span class="math inline">\(\mu\)</span> is the
-                control parameter. For <span class="math inline">\(\mu
-                &gt; 0\)</span> the system is supercritical (Hopf
-                bifurcation). We test several values of <span
-                class="math inline">\(\mu\)</span>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>  mu <span class="op">=</span> <span class="fl">0.04</span><span class="op">;</span> run<span class="op">();</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  mu <span class="op">=</span> <span class="fl">0.1</span><span class="op">;</span>  run<span class="op">();</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  mu <span class="op">=</span> <span class="fl">0.98</span><span class="op">;</span> run<span class="op">();</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="initial-conditions">Initial conditions</h2>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>event init <span class="op">(</span>i <span class="op">=</span> <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span></code></pre></div></div>
-                <p>The marginal stability is obtained for
-                <code>kb = kbcrit</code>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>  <span class="dt">double</span> nu <span class="op">=</span> sqrt<span class="op">(</span><span class="fl">1.</span><span class="op">/</span>D<span class="op">);</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">double</span> kbcrit <span class="op">=</span> sq<span class="op">(</span><span class="fl">1.</span> <span class="op">+</span> ka<span class="op">*</span>nu<span class="op">);</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  kb <span class="op">=</span> kbcrit<span class="op">*(</span><span class="fl">1.</span> <span class="op">+</span> mu<span class="op">);</span></span></code></pre></div></div>
-                <p>The (unstable) stationary solution is <span
-                class="math inline">\(C_1 = ka\)</span> and <span
-                class="math inline">\(C_2 = kb/ka\)</span>. It is
-                perturbed by a random noise in [-0.01:0.01].</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>  foreach<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    C1<span class="op">[]</span> <span class="op">=</span> ka <span class="op">;</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    C2<span class="op">[]</span> <span class="op">=</span> kb<span class="op">/</span>ka <span class="op">+</span> <span class="fl">0.01</span><span class="op">*</span>noise<span class="op">();</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="outputs">Outputs</h2>
-                <p>Here we create an mpeg animation of the <span
-                class="math inline">\(C_1\)</span> concentration. The
-                <code>spread</code> parameter sets the color scale to
-                <span class="math inline">\(\pm\)</span> twice the
-                standard deviation.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>event movie <span class="op">(</span>i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">+=</span> <span class="dv">10</span><span class="op">)</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  output_ppm <span class="op">(</span>C1<span class="op">,</span> linear <span class="op">=</span> true<span class="op">,</span> spread <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> file <span class="op">=</span> <span class="st">&quot;f.mp4&quot;</span><span class="op">,</span> n <span class="op">=</span> <span class="dv">200</span><span class="op">);</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  fprintf <span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;%d %g %g %d %d</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> i<span class="op">,</span> t<span class="op">,</span> dt<span class="op">,</span> mgd1<span class="op">.</span>i<span class="op">,</span> mgd2<span class="op">.</span>i<span class="op">);</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <p>We make a PNG image of the final “pseudo-stationary”
-                solution.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>event final <span class="op">(</span>t <span class="op">=</span> <span class="dv">3000</span><span class="op">)</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">char</span> name<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  sprintf <span class="op">(</span>name<span class="op">,</span> <span class="st">&quot;mu-%g.png&quot;</span><span class="op">,</span> mu<span class="op">);</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  output_ppm <span class="op">(</span>C1<span class="op">,</span> file <span class="op">=</span> name<span class="op">,</span> n <span class="op">=</span> <span class="dv">200</span><span class="op">,</span> linear <span class="op">=</span> true<span class="op">,</span> spread <span class="op">=</span> <span class="dv">2</span><span class="op">);</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="time-integration">Time integration</h2>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>event integration <span class="op">(</span>i<span class="op">++)</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span></code></pre></div></div>
-                <p>We first set the timestep according to the timing of
-                upcoming events. We choose a maximum timestep of 1 which
-                ensures the stability of the reactive terms for this
-                example.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>  dt <span class="op">=</span> dtnext <span class="op">(</span><span class="fl">1.</span><span class="op">);</span></span></code></pre></div></div>
-                <p>We can rewrite the evolution equations as <span
-                class="math display">\[
-                \partial_t C_1 = \nabla^2 C_1 + k k_a + k (C_1 C_2 - k_b
-                - 1) C_1
-                \]</span> <span class="math display">\[
-                \partial_t C_2 = D \nabla^2 C_2  + k k_b C_1 - k C_1^2
-                C_2
-                \]</span> And use the diffusion solver to advance the
-                system from <span class="math inline">\(t\)</span> to
-                <span class="math inline">\(t+dt\)</span>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>  scalar r<span class="op">[],</span> beta<span class="op">[];</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  foreach<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    r<span class="op">[]</span> <span class="op">=</span> k<span class="op">*</span>ka<span class="op">;</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    beta<span class="op">[]</span> <span class="op">=</span> k<span class="op">*(</span>C1<span class="op">[]*</span>C2<span class="op">[]</span> <span class="op">-</span> kb <span class="op">-</span> <span class="fl">1.</span><span class="op">);</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  mgd1 <span class="op">=</span> diffusion <span class="op">(</span>C1<span class="op">,</span> dt<span class="op">,</span> r <span class="op">=</span> r<span class="op">,</span> beta <span class="op">=</span> beta<span class="op">);</span></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  foreach<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    r<span class="op">[]</span> <span class="op">=</span> k<span class="op">*</span>kb<span class="op">*</span>C1<span class="op">[];</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    beta<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span> k<span class="op">*</span>sq<span class="op">(</span>C1<span class="op">[]);</span></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">const</span> face vector c<span class="op">[]</span> <span class="op">=</span> <span class="op">{</span>D<span class="op">,</span> D<span class="op">};</span></span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>  mgd2 <span class="op">=</span> diffusion <span class="op">(</span>C2<span class="op">,</span> dt<span class="op">,</span> c<span class="op">,</span> r<span class="op">,</span> beta<span class="op">);</span></span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
             </div>
         </main>
 
